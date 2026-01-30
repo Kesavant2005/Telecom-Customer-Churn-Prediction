@@ -1,8 +1,8 @@
-\# 📞 Telecom Customer Churn Prediction
+# 📞 Telecom Customer Churn Prediction
 
 
 
-\## BUSINESS CASE
+## BUSINESS CASE
 
 Customer churn is a major challenge in the telecom industry due to intense competition and low switching costs. Retaining existing customers is far more cost-effective than acquiring new ones. This project aims to predict whether a customer is likely to leave the telecom service, enabling proactive retention strategies and reducing revenue loss.
 
@@ -30,15 +30,15 @@ All client-specific identifiers, credentials, and proprietary details have been 
 
 
 
-\## TASK
+## TASK
 
-\### Binary Classification
+### Binary Classification
 
 
 
-\- \*\*Churn = 1\*\* → Customer leaves the service  
+**Churn = 1** → Customer leaves the service  
 
-\- \*\*Churn = 0\*\* → Customer continues the service  
+**Churn = 0** → Customer continues the service  
 
 
 
