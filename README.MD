@@ -46,7 +46,7 @@ All client-specific identifiers, credentials, and proprietary details have been 
 
 
 
-\## INTRODUCTION
+## INTRODUCTION
 
 
 
@@ -62,7 +62,7 @@ This project applies machine learning techniques to identify churn-prone custome
 
 
 
-\## DOMAIN ANALYSIS
+## DOMAIN ANALYSIS
 
 
 
@@ -78,89 +78,51 @@ The dataset contains customer demographics, service plans, usage patterns, billi
 
 
 
-\## DATA FIELDS
+## DATA FIELDS
 
 
 
-\### 1. Customer Information
+### 1. Customer Information
 
-\- Account Length  
+Account Length  
 
-\- Area Code  
-
-
-
-\### 2. Service Plan Details
-
-\- International Plan  
-
-\- Voice Mail Plan  
-
-\- Number of Voice Mail Messages  
+Area Code  
 
 
 
-\### 3. Usage Metrics
+### 2. Service Plan Details
 
-\- Day, Evening, Night, and International Minutes  
+International Plan  
 
-\- Corresponding Call Counts  
+Voice Mail Plan  
 
-
-
-\### 4. Billing Information
-
-\- Day Charge, Evening Charge, Night Charge, International Charge  
+Number of Voice Mail Messages  
 
 
 
-\### 5. Customer Interaction
+### 3. Usage Metrics
 
-\- Customer Service Calls  
+Day, Evening, Night, and International Minutes  
 
-
-
-\### 6. Target Variable
-
-\- \*\*Churn\*\* – Indicates whether the customer left (1) or stayed (0)
+Corresponding Call Counts  
 
 
 
----
+### 4. Billing Information
+
+Day Charge, Evening Charge, Night Charge, International Charge  
 
 
 
-\## EXPLORATORY DATA ANALYSIS (EDA)
+### 5. Customer Interaction
+
+Customer Service Calls  
 
 
 
-\### CATEGORICAL VARIABLES VS TARGET (CHURN)
+### 6. Target Variable
 
-
-
-\*\*Observations:\*\*
-
-\- Customers with an \*\*International Plan\*\* show higher churn probability.
-
-\- Higher \*\*customer service call frequency\*\* strongly correlates with churn.
-
-\- Customers with a \*\*Voice Mail Plan\*\* tend to churn less frequently.
-
-
-
-\### NUMERICAL VARIABLES VS TARGET (CHURN)
-
-
-
-\*\*Observations:\*\*
-
-\- Higher international usage is associated with increased churn.
-
-\- Several numerical features contain outliers representing genuine high-usage customers.
-
-\- Strong correlations exist between usage minutes and their corresponding charges, causing multicollinearity.
-
-\- Individual features show weak correlation with churn, indicating churn is driven by feature interactions.
+**Churn** – Indicates whether the customer left (1) or stayed (0)
 
 
 
@@ -168,39 +130,77 @@ The dataset contains customer demographics, service plans, usage patterns, billi
 
 
 
-\## DATA PREPROCESSING AND FEATURE ENGINEERING
+## EXPLORATORY DATA ANALYSIS (EDA)
 
 
 
-1\. \*\*Missing Values\*\*
+### CATEGORICAL VARIABLES VS TARGET (CHURN)
+
+
+
+**Observations:**
+
+Customers with an **International Plan** show higher churn probability.
+
+Higher **customer service call frequency** strongly correlates with churn.
+
+Customers with a **Voice Mail Plan** tend to churn less frequently.
+
+
+
+### NUMERICAL VARIABLES VS TARGET (CHURN)
+
+
+
+**Observations:**
+
+Higher international usage is associated with increased churn.
+
+Several numerical features contain outliers representing genuine high-usage customers.
+
+Strong correlations exist between usage minutes and their corresponding charges, causing multicollinearity.
+
+Individual features show weak correlation with churn, indicating churn is driven by feature interactions.
+
+
+
+---
+
+
+
+## DATA PREPROCESSING AND FEATURE ENGINEERING
+
+
+
+1. **Missing Values**
 
 &nbsp;  - No missing values present in the dataset.
 
 
 
-2\. \*\*Categorical Encoding\*\*
+2. **Categorical Encoding**
 
 &nbsp;  - Binary categorical variables were encoded into numerical format.
 
 
 
-3\. \*\*Multicollinearity Handling\*\*
+3. **Multicollinearity Handling**
 
 &nbsp;  - Charge variables were removed as they are directly derived from usage minutes.
 
 
 
-4\. \*\*Class Imbalance Handling\*\*
+4. **Class Imbalance Handling**
 
 &nbsp;  - The dataset showed severe class imbalance.
 
-&nbsp;  - \*\*SMOTE\*\* was applied only on the training data to avoid data leakage.
+&nbsp;  - **SMOTE** was applied only on the training data to avoid data leakage.
 
 
 
-5\. \*\*Feature Scaling\*\*
+5. **Feature Scaling**
 
-&nbsp;  - \*\*RobustScaler\*\* was used to handle outliers and real-world usage variability.
+&nbsp;  - **RobustScaler** was used to handle outliers and real-world usage variability.
 
 
 
@@ -208,39 +208,39 @@ The dataset contains customer demographics, service plans, usage patterns, billi
 
 
 
-\## MODEL BUILDING
+## MODEL BUILDING
 
 
 
-A structured pipeline was designed using a \*\*stratified train-test split\*\* to preserve class distribution.
+A structured pipeline was designed using a **stratified train-test split** to preserve class distribution.
 
 
 
-\### MODELS IMPLEMENTED
+### MODELS IMPLEMENTED
 
 
 
-1\. Logistic Regression  
+1. Logistic Regression  
 
-2\. Support Vector Classifier (SVC) – tuned and untuned  
+2. Support Vector Classifier (SVC) – tuned and untuned  
 
-3\. Gaussian Naive Bayes  
+3. Gaussian Naive Bayes  
 
-4\. Decision Tree Classifier – tuned and untuned  
+4. Decision Tree Classifier – tuned and untuned  
 
-5\. Random Forest Classifier – tuned and untuned  
+5. Random Forest Classifier – tuned and untuned  
 
-6\. Gradient Boosting Classifier – tuned and untuned  
+6. Gradient Boosting Classifier – tuned and untuned  
 
-7\. XGBoost Classifier – tuned and untuned  
+7. XGBoost Classifier – tuned and untuned  
 
-8\. ANN / MLP Classifier – tuned and untuned  
+8. ANN / MLP Classifier – tuned and untuned  
 
-9\. LightGBM Classifier – tuned and untuned  
+9. LightGBM Classifier – tuned and untuned  
 
 
 
-\*\*Pipeline Flow:\*\*  
+**Pipeline Flow:**  
 
 Train-Test Split → SMOTE → Robust Scaling → Model Training
 
@@ -250,7 +250,7 @@ Train-Test Split → SMOTE → Robust Scaling → Model Training
 
 
 
-\## MODEL EVALUATION
+## MODEL EVALUATION
 
 
 
@@ -258,17 +258,17 @@ Models were evaluated using metrics suitable for imbalanced classification:
 
 
 
-\- Accuracy  
+Accuracy  
 
-\- Precision  
+Precision  
 
-\- Recall  
+Recall  
 
-\- F1-score  
+F1-score  
 
-\- ROC-AUC  
+ROC-AUC  
 
-\- Cross-validation (mean F1-score)
+Cross-validation (mean F1-score)
 
 
 
@@ -280,17 +280,17 @@ Evaluation focused on churn-class performance and ROC-AUC, as identifying churn-
 
 
 
-\## RESULTS \& INSIGHTS
+## RESULTS \& INSIGHTS
 
 
 
-\- The dataset exhibits \*\*severe class imbalance\*\*, making churn prediction challenging.
+The dataset exhibits **severe class imbalance**, making churn prediction challenging.
 
-\- Ensemble models consistently outperformed linear and probabilistic models.
+Ensemble models consistently outperformed linear and probabilistic models.
 
-\- \*\*Gradient Boosting and LightGBM\*\* emerged as the strongest performers.
+**Gradient Boosting and LightGBM** emerged as the strongest performers.
 
-\- Tuned \*\*LightGBM\*\* achieved:
+Tuned **LightGBM** achieved:
 
 &nbsp; - Overall Accuracy ~94%
 
@@ -298,7 +298,7 @@ Evaluation focused on churn-class performance and ROC-AUC, as identifying churn-
 
 &nbsp; - ROC-AUC ~0.83
 
-\- LightGBM demonstrated better generalization and stability across validation folds.
+LightGBM demonstrated better generalization and stability across validation folds.
 
 
 
@@ -306,11 +306,11 @@ Evaluation focused on churn-class performance and ROC-AUC, as identifying churn-
 
 
 
-\## CONCLUSION
+## CONCLUSION
 
 
 
-After extensive experimentation and evaluation, the \*\*LightGBM Classifier\*\* emerged as the most reliable and production-ready model for telecom customer churn prediction.
+After extensive experimentation and evaluation, the **LightGBM Classifier** emerged as the most reliable and production-ready model for telecom customer churn prediction.
 
 
 
@@ -322,29 +322,29 @@ Despite advanced preprocessing and resampling techniques, churn prediction remai
 
 
 
-\## LIMITATIONS AND FUTURE WORK
+## LIMITATIONS AND FUTURE WORK
 
 
 
-\*\*Limitations:\*\*
+**Limitations:**
 
-\- Severe class imbalance restricts maximum churn recall.
+Severe class imbalance restricts maximum churn recall.
 
-\- Limited availability of deep behavioral and complaint-level features.
+Limited availability of deep behavioral and complaint-level features.
 
-\- Ensemble models have limited interpretability.
+Ensemble models have limited interpretability.
 
 
 
-\*\*Future Improvements:\*\*
+**Future Improvements:**
 
-\- Integrate complaint history and billing issue data.
+Integrate complaint history and billing issue data.
 
-\- Apply explainability techniques such as \*\*SHAP\*\* or \*\*LIME\*\*.
+Apply explainability techniques such as **SHAP** or **LIME**.
 
-\- Optimize prediction thresholds based on business cost.
+Optimize prediction thresholds based on business cost.
 
-\- Deploy the model using \*\*Flask\*\* or \*\*Streamlit\*\* for real-time predictions.
+Deploy the model using **Flask** or **Streamlit** for real-time predictions.
 
 
 
@@ -352,11 +352,11 @@ Despite advanced preprocessing and resampling techniques, churn prediction remai
 
 
 
-\## DEPLOYMENT AND BUSINESS INFERENCE
+## DEPLOYMENT AND BUSINESS INFERENCE
 
 
 
-The final LightGBM model outputs churn probabilities instead of hard labels. Customers are segmented into \*\*Low\*\*, \*\*Medium\*\*, and \*\*High Risk\*\* groups using probability thresholds, enabling targeted and cost-effective retention strategies.
+The final LightGBM model outputs churn probabilities instead of hard labels. Customers are segmented into **Low**, **Medium**, and **High Risk** groups using probability thresholds, enabling targeted and cost-effective retention strategies.
 
 
 
